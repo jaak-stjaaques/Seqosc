@@ -137,6 +137,7 @@ static volatile uint32_t voice_cap = VOICES_MAX, load_pct;
 static uint32_t voices_allowed(void) { uint32_t n = voices_now < voice_cap ? voices_now : voice_cap; return n ? n : 1u; }
 static volatile int32_t zoom_aim;               /* Q8 semitones down (ZOOM x 3072) */
 static volatile int32_t atk_step = ENV_ONE / 8, dec_fall = 16000000, rel_fall = 16000000, sus_lvl = ENV_ONE / 2;
+static volatile int32_t dry_q15_v = 23170, bank_q15_v = 32767;
 static volatile int32_t smooth_q15, glide_k = 32767, k_q16 = 4096, mix_q15 = 16384, pan_a = 23170, pan_b = 23170;
 static volatile int32_t bank_q8, env_bank_q8, env_pitch_q8, bend_now;
 static volatile uint32_t lfo_inc, lfo_on_now;
@@ -346,9 +347,9 @@ static void voice_render(voice_t *v, int32_t *outl, int32_t *outr, uint32_t n, i
     int32_t mx = mix_q15, k = k_q16;
     /* the bank's gain (Q16). A tone: the band-pass at unity (k v1), each harmonic as loud as it was. Clicks: v1 itself,
      * whose ring after a step is about as high as the step, at any pitch and any RES (a higher RES only rings longer) */
-    int32_t gb = k + (int32_t)(((int64_t)(65536 - k) * slow) >> 15);
+    int32_t gb = k + (int32_t)(((int64_t)(40000 - k) * slow) >> 15);   /* (clicks: 0.6 v1) */
     /* the dry steps; their clicks, short as they are, a little louder the slower they come */
-    int32_t dry_w = mul15(32767 - mx, 32767 + slow + (slow >> 1)) ;
+    int32_t dry_w = mul15(dry_q15_v, 32767 + slow + (slow >> 1));
 
     /* ---- the level: the envelope, a straight line across the block; the LFO's LEVEL */
     int32_t amp = v->vel;
@@ -411,8 +412,9 @@ static void voice_render(voice_t *v, int32_t *outl, int32_t *outr, uint32_t n, i
             v->ic2[b] = i2;
         }
         /* bands 1, 3 one side, 2, 4 the other (WIDTH); the gain and the MIX in the same factor, Q16 */
-        ga = (int32_t)(((int64_t)mul15(pan_a, mx) * gb) >> 15);
-        gc = (int32_t)(((int64_t)mul15(pan_b, mx) * gb) >> 15);
+        int32_t bw = bank_q15_v;
+        ga = (int32_t)(((int64_t)mul15(pan_a, bw) * gb) >> 15);
+        gc = (int32_t)(((int64_t)mul15(pan_b, bw) * gb) >> 15);
     }
 
     /* ---- 3: the mix, the level */

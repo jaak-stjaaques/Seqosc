@@ -114,7 +114,7 @@ The **title** says where the pattern came from (SINE, RULE 30 .., or DRAWN once 
 | **RULE 30** | a row of Wolfram's rule‑30 cellular automaton, 32 cells: order and chaos at once |
 | **PRIMES** | 2, 3, 5, 7, 11 .. each taken modulo 17, around 0: 32 steps |
 | **FIBONACCI** | 1, 1, 2, 3, 5, 8 .. modulo 17: 24 steps |
-| **MORSE** | "S E Q" in Morse code: on high, off at 0, 28 steps |
+| **MORSE** | "S E Q" in Morse code: on high, off low, 28 steps |
 | **NOISE** | 16 random levels |
 | **DUST** | 32 steps, mostly 0, a few clicks here and there |
 
@@ -235,7 +235,7 @@ GLO 2 shows it: LOAD in red over 75 %, ROOM FOR in red when it is fewer than VOI
 | **RULE 30** | The cellular automaton as a rhythm, ringing on x1 x3 x5 x7, a hall |
 | **GLASS PULSE** | SPIKE at 1/64: one tick and its echo, struck glass |
 | **SUB SAW** | A 16‑step saw at audio rate, a zap at the start of each note, a glide |
-| **MORSE ARP** | "SEQ" in Morse, the arp on SELF: the pattern picks the notes and the rests |
+| **MORSE ARP** | "SEQ" in Morse, the arp on SELF: the code picks the notes, the top one for a dot or a dash, the bottom one between |
 | **PRIME CLOCK** | The primes at 1/512, ringing a fixed chord (C5 E5 G5 B5): one key is a slow clock |
 | **TAPE STOP** | STAIRS, the LFO on ZOOM: from a tone down to clicks and back, again and again |
 

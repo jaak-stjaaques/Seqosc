@@ -71,7 +71,7 @@ __attribute__((noinline)) static void app_audio(int32_t *out, uint32_t frames)
     clock_audio(frames);
     bend_now = bend_q12() >> 4;                 /* 1/4096 -> 1/256 semitone */
     voices_block(out, frames);
-    for (uint32_t i = 0; i < 2u * frames; i++) out[i] = mul15(out[i], 15500);
+    for (uint32_t i = 0; i < 2u * frames; i++) out[i] = mul15(out[i], 11000);
     effects_process(out, frames);
     int32_t vol = midi_vol_q15();
     for (uint32_t i = 0; i < 2u * frames; i++) out[i] = (output_level(out[i]) * vol) >> 15;
@@ -188,10 +188,10 @@ static void shape_make(patch_t *p, uint8_t sh)
         for (i = 0; i < 24u; i++) { l[i] = (int8_t)((int32_t)a - 8); uint32_t c = (a + b) % 17u; a = b; b = c; }
         break;
     }
-    case SH_MORSE: {                            /* S E Q in Morse code: on high, off at rest */
+    case SH_MORSE: {                            /* S E Q in Morse code: on high, off low */
         static const char m[] = "1010100010001110111010111000";
         n = sizeof m - 1u;
-        for (i = 0; i < n; i++) l[i] = m[i] == '1' ? 8 : 0;
+        for (i = 0; i < n; i++) l[i] = m[i] == '1' ? 8 : -8;
         break;
     }
     case SH_NOISE: for (i = 0; i < 16u; i++) l[i] = (int8_t)((int32_t)(rnd_next(&pat_seed) % 17u) - 8); break;
@@ -263,7 +263,7 @@ static void factory_make(uint8_t i, patch_t *p)
     case 3:                                     /* GLASS PULSE: one click a cycle; struck glass, echoed */
         shape_make(p, SH_SPIKE);
         p->zoom = 6; p->smooth = 0; p->band_h[0] = 3; p->band_h[1] = 6; p->band_h[2] = 8; p->band_h[3] = 12;
-        p->res = 88; p->mix = 85; p->width = 80; p->attack = 0; p->decay = 55; p->sustain = 70; p->release = 60;
+        p->res = 95; p->mix = 80; p->width = 80; p->attack = 0; p->decay = 70; p->sustain = 100; p->release = 60;
         p->echo = 30; p->echo_time = 6; p->feedback = 50;
         break;
     case 4:                                     /* SUB SAW: a 16-step saw, a zap at the start, a glide */
@@ -274,7 +274,7 @@ static void factory_make(uint8_t i, patch_t *p)
     case 5:                                     /* MORSE ARP: S E Q in Morse, the arp led by the pattern itself */
         shape_make(p, SH_MORSE);
         p->smooth = 0; p->arp_on = 1; p->arp_pattern = AP_SELF; p->arp_rate = 3; p->arp_oct = 2; p->gate = 70;
-        p->mix = 45; p->res = 60; p->decay = 45; p->sustain = 70; p->release = 30; p->echo = 30; p->echo_time = 6;
+        p->mix = 25; p->res = 60; p->decay = 45; p->sustain = 90; p->release = 30; p->echo = 30; p->echo_time = 6;
         p->crush = 20; p->bits = 40;
         break;
     case 6:                                     /* PRIME CLOCK: the primes, very slow, ringing a fixed chord */
@@ -378,7 +378,10 @@ static void sound_publish(void)
     glide_k = pat.glide ? (int32_t)(32767u / (1u + (uint32_t)pat.glide * pat.glide / 18u)) : 32767;
     uint32_t q10 = res_q();
     k_q16 = (int32_t)(655360u / (q10 ? q10 : 1u));
+    /* MIX: a crossfade, the bank's side a little louder (four bands keep less than the whole wave) */
     mix_q15 = pat.mix * 327;
+    dry_q15_v = 32767 - mix_q15;
+    bank_q15_v = mul15(mix_q15, 45875);
     int32_t w = pat.width * 327;                /* bands 1, 3 to the left, 2, 4 to the right */
     pan_a = 23170 + mul15(w, 9597);             /* (cos / sin pan, roughly) */
     pan_b = 23170 - mul15(w, 23170);
