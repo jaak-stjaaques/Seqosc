@@ -1,0 +1,55 @@
+# The screenshots of docs/screenshots: tests/run_host.sh tests/scripts/shots.txt (SEQOSC)
+# boot 900, home (SINE TONE, C E G held) 3000, seq 3500, edit 4000, edit 2 4500, env 5000, lfo 5500, arp 6000,
+# fx 6500, glo 7000; DATA CLICKS: home (slowed to clicks) 10000, edit 10500; seq 2 (PLAY: the melody) 13000; rec 15500
+900 shot
+1000 keys 0x4880
+1100 btn 3
+1200 keys 0
+3000 shot
+3100 btn 11
+3200 enc 2 4
+3500 shot
+3600 btn 6
+4000 shot
+4100 btn 6
+4500 shot
+4600 btn 4
+5000 shot
+5100 btn 5
+5500 shot
+5600 btn 10
+6000 shot
+6100 btn 2
+6500 shot
+6600 btn 7
+7000 shot
+7100 btn 3
+7200 btn 8
+7300 enc 6 1
+7400 keys 0x4880
+7500 btn 3
+7600 keys 0
+10000 shot
+10100 btn 6
+10500 shot
+10600 btn 11
+10700 btn 11
+10800 btn 12
+13000 shot
+13100 btn 12
+13200 btn 3
+13300 btn 13
+13400 keys 0x1
+13500 keys 0
+13600 keys 0x100
+13700 keys 0
+13800 keys 0x4000000
+13900 keys 0
+14000 keys 0x2000
+14100 keys 0
+14200 btn 3
+14300 keys 0x40
+14400 keys 0
+15500 shot
+15600 btn 13
+16000 end

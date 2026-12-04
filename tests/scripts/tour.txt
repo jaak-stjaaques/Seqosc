@@ -1,0 +1,49 @@
+# SEQOSC: a tour. tests/run_host.sh tests/scripts/tour.txt
+# SINE TONE: C E G held; ZOOM down by the SELECT knob until the steps are clicks, and back; ALGORITHM: a few patterns;
+# DATA CLICKS (slowed, ringing); the LOUPE (HOME again); REC a wave from the keys; PLAY: the wave as a melody; the arp.
+500 keys 0x4880
+600 btn 3
+700 keys 0
+2000 enc 0 3
+3000 enc 0 3
+4000 shot
+4500 enc 0 -6
+5000 enc 1 2
+6000 enc 1 5
+7000 shot
+7100 enc 6 1
+9000 shot
+9100 btn 8
+9200 btn 8
+10500 shot
+10600 btn 8
+10700 btn 3
+10800 btn 13
+10900 keys 0x1
+11000 keys 0
+11100 keys 0x4000000
+11200 keys 0
+11300 keys 0x2000
+11400 keys 0
+11500 keys 0x100000
+11600 keys 0
+11700 btn 13
+11800 keys 0x80
+11900 btn 3
+12000 keys 0
+13000 shot
+13100 btn 12
+16000 shot
+16100 btn 12
+16200 btn 10
+16300 btn 10
+19000 shot
+19100 btn 10
+19200 btn 6
+19300 btn 4
+19400 btn 5
+19500 btn 2
+19600 btn 7
+19700 btn 7
+20000 shot
+20500 end

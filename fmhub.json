@@ -1,0 +1,12 @@
+{
+  "what": "An instrument that climbs for ever. Every note is a Shepard tone, eight partials an octave apart heard through a window, so it rises and rises and never leaves. The CLIMB walks every voice up (or down) the scale without end, in steps, glides or a Risset slide; OCT+ and OCT- walk it by hand. The arp can speed up for ever (a Risset rhythm), the sequence rises a step every time round. Pearl, reed and wind engines; echo, hall and shimmer. HOME is a nautilus shell, one turn an octave.",
+  "kinds": [
+    "synth",
+    "ambient"
+  ],
+  "play": "https://joakimeriksson.github.io/fm1-emu/",
+  "cheat": "https://github.com/jaak-stjaaques/Nautilus/blob/main/docs/OPERATOR-MANUAL.md",
+  "image": "docs/screenshots/home.png",
+  "color": "#F8A470",
+  "sounds": "presets"
+}
