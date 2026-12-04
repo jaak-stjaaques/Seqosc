@@ -24,6 +24,8 @@ run "FM-1 MIDI: USB, the TRS jack, a clock, the channel" sh tests/run_host.sh te
 run "SMK-37: velocity, a pad, an outer key, the pitch wheel" env BOARD=smk37 sh tests/run_host.sh tests/scripts/smk37.txt
 run "FM-1 basics: GLOBAL page, click, PLAY, a MIDI clock, bend, sustain, CC 7, all notes off" sh tests/run_host.sh tests/scripts/basics.txt
 run "MIDI clock sync: locked to a master for 5 minutes, no drift (kit_clock.h)" python3 tests/clock_sync_test.py
+$CC -DDINGHY_HOST -DAPP_VER='"dev"' -Ifirmware/hal -Ifirmware/src -Ifirmware/gen -o "$OUT/engine_test" tests/engine_test.c -lm
+run "SEQOSC's engine: the pattern's pitch, ZOOM, the bank in tune and its rings, the time guard, patterns, sounds, REC" "$OUT/engine_test"
 $CC -Ifirmware/hal -Ifirmware/src -o "$OUT/backup_test" tests/backup_test.c
 run "backup over SysEx: HELLO, READ, ERASE, WRITE, DONE, the region guard (kit_backup.h)" "$OUT/backup_test"
 

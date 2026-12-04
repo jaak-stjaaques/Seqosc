@@ -1,22 +1,23 @@
 # Licensing
 
-NAUTILUS and its Dinghy foundation are free software under the GNU General Public License, version 3 only
+SEQOSC and its Dinghy foundation are free software under the GNU General Public License, version 3 only
 (`GPL-3.0-only`, full text in `LICENSE`). You may use, study, change and share it. If you give someone a firmware built
 from it, give them its complete source under the same licence too.
 
-## NAUTILUS
+## SEQOSC
 
-- The app (`firmware/src/dinghy.c`), the Shepard voices, the climb, the arp and its Risset rhythm
-  (`firmware/src/nautilus.h`), `tools/gen_tables.py`, `tools/gen_boot_logo.py`, the docs and the screens:
-  jaak-stjaaques, written with Claude (Anthropic).
-- From the same author's **LOOPHEADS**, **BUOY**, **PLUMB**, **CLEPSYDRA** and **SWELL**: the delay and the hall
-  (`delay.h`, `hall.h`, `fx12.h`), the shimmer (`shimmer.h`) and the effects' wiring (`effects.h`), the 48 scales
-  (`scale.h`), the IBM Plex Mono screen font (`ui_font.h`, `tools/gen_ui_font.py`), the text drawing over a colour in
-  `gfx.c`, and the look of the pages.
-- The ideas it plays with belong to everyone: Roger Shepard's tones (1964), Jean-Claude Risset's endless glissando
-  and his accelerating rhythm, the tritone paradox (Diana Deutsch), the organ's mixture stops, the barber pole.
-- The boot screen is [a nautilus shell cut in half, pearls on one ray](assets/nautilus-boot.png) (`assets/logo.png`),
-  drawn by `tools/gen_boot_logo.py`; it replaces Dinghy's logo.
+- The app (`firmware/src/dinghy.c`), the pattern oscillator, the bank, the arp and the time guard
+  (`firmware/src/seqosc.h`), the crush (`effects.h`), `tools/gen_tables.py`, `tools/gen_boot_logo.py`, the docs and the
+  screens: jaak-stjaaques, written with Claude (Anthropic).
+- From the same author's **LOOPHEADS**, **BUOY**, **PLUMB**, **CLEPSYDRA**, **SWELL** and **NAUTILUS**: the delay and
+  the hall (`delay.h`, `hall.h`, `fx12.h`) and the effects' wiring (`effects.h`), the 48 scales (`scale.h`), the IBM
+  Plex Mono screen font (`ui_font.h`, `tools/gen_ui_font.py`), the text drawing over a colour in `gfx.c`, and the look
+  of the pages.
+- The ideas it plays with belong to everyone: a sequencer run at audio rate (an old modular trick), the
+  state-variable filter in its trapezoidal form (Andrew Simper, Cytomic, 2011-2013), polyBLEP, rule 30 (Stephen
+  Wolfram, 1983), the primes, Fibonacci's numbers, Morse's code.
+- The boot screen is [sixteen step-sequencer bars that are one cycle of a sine](assets/seqosc-boot.png)
+  (`assets/logo.png`), drawn by `tools/gen_boot_logo.py`; it replaces Dinghy's logo.
 
 ## Who made what (Dinghy)
 
@@ -28,7 +29,7 @@ from it, give them its complete source under the same licence too.
 | The update loader's screen: `firmware/loader/ldr_screen.c`, `tests/ldr_screen_test.c` | Copyright (C) 2026 zvenson (from OberVave, the Firmware Hub's look); the idea, a loader that draws, its 5 x 7 letters and the order of things from [Skiff](https://github.com/illuminus5/skiff) by illuminus5, GPL-3.0 |
 | From OberVave: the storage (blobs, slots), `LCD_IDLE`, the SMK-37 wiring of `platform.c`, `store.h`, the pad event queue in `smk_input.h`, `tests/smk_flash_test.c`, `tests/run_tests.sh`, the CI workflow | Copyright (C) 2026 zvenson |
 | From OberVave (0.6): `firmware/src/kit_clock.h` (the MIDI clock lock), `kit_midi.h`, `kit_backup.h`, `kit_link.h`, `kit_mirror.h` and the mirror hooks in `lcd.c`, `MIDI_RT_HOOK` in `usb.c` and `midi_uart.c`; `tests/clock_sync_test.py`, `tests/backup_test.c` | Copyright (C) 2026 zvenson; the backup asked for by dmochen (zvenson/obervave#15) |
-| The wiring `platform.c`, the host mode `tests/`, Dinghy's own docs (`docs/API.md`, `RULES.md`, `SMK37.md`, `MAKE-IT-YOURS.md`); Dinghy's sine app, which NAUTILUS's `dinghy.c` replaced | zvenson |
+| The wiring `platform.c`, the host mode `tests/`, Dinghy's own docs (`docs/API.md`, `RULES.md`, `SMK37.md`, `MAKE-IT-YOURS.md`); Dinghy's sine app, which SEQOSC's `dinghy.c` replaced | zvenson |
 
 ## Third-party material
 
@@ -42,4 +43,4 @@ from it, give them its complete source under the same licence too.
 ## Trademarks
 
 "Felucca" and "Hügelton Instruments" are names of Hügelton Instruments; "M-VAVE", "FM-1", "SMK-37" and "MKE-P37"
-belong to their owners. NAUTILUS and Dinghy are not made or endorsed by them.
+belong to their owners. SEQOSC and Dinghy are not made or endorsed by them.

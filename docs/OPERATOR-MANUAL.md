@@ -1,128 +1,187 @@
-# NAUTILUS operator manual
+# SEQOSC operator manual
 
-NAUTILUS 0.0.1 for the M‑VAVE FM‑1. An instrument that climbs for ever.
+SEQOSC 0.0.1 for the M‑VAVE FM‑1. The sequencer is the oscillator.
 
 ## The idea in one minute
 
 <p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen"></p>
 
-In 1964 Roger Shepard made a tone out of **eight sine waves an octave apart**, and played it through a **window**: the
-middle ones loud, the highest and the lowest fading to nothing. Raise every partial a little: the top one fades out, a
-new one fades in at the bottom, and after an octave you are exactly where you began. But all the way, it sounded as if
-it **went up**. Play a scale on it and it climbs for ever.
+A step sequencer goes round its steps, one after the other, and starts again. Usually it does that a few times a
+bar. Let it go round **262 times a second** and you no longer hear steps: you hear a **tone**, C4, and the steps are
+the **shape of its wave**. Sixteen steps that rise and fall like a sine sound like a sine; two steps, high and low,
+sound like a square wave; the bits of a number sound like a number. **Change a step and the tone changes.**
 
-NAUTILUS is made of those tones. **Every note is a pitch class**, not a pitch: a C is every C at once. And everything
-that moves is built to move for ever:
+That is SEQOSC. Every key plays the sequencer at the speed of its pitch.
 
-- **The CLIMB** walks every voice up (or down) the scale, without end.
-- **OCT+ / OCT−** walk it by hand, and the **SELECT** knob, an endless knob, walks it a step a detent.
-- **The arp** can speed up for ever (**ACCEL**: Risset's rhythm), and its **SPIRAL** starts every round a step higher.
-- **The SEQ** loop can rise a step every time round (**SPIRAL**).
+Now turn the **SELECT** knob to the left: **ZOOM**. Each detent halves the speed. A few octaves down the tone
+becomes a buzz, then a rattle, then single **clicks**: every step you hear on its own, louder the bigger the jump
+into it. A key is a **tempo** now (an octave higher goes twice as fast), a chord a **polyrhythm**: C E G go round
+4 against 5 against 6. Turn it back and the rhythm speeds up into a tone again.
 
-None of it ever leaves. A nautilus grows like that: chamber after chamber, every turn the same shape, bigger.
+The **BANK** is four resonant bands after the steps. At audio rate they lift some of the wave's harmonics and leave
+the others out. Under ZOOM every click **strikes** them and they **ring**, at the pitch of the key you hold (TRACK on
+KEY): a slowed chord rings its own chord.
 
-Hold a chord, press SEL to keep it, and listen. Then turn KNOB 1 on the HOME page.
+Hold a chord, press SEL to keep it, and turn SELECT. Then try PRESETS: DATA CLICKS.
 
-The shell's colours carry the idea on the screen: **pearl** is the voices, **coral** is the climb, **sea** is the air
-the effects make.
+The colours: **white** is the steps, **cyan** the signal (the wave, the ZOOM, the bands), **red** the clicks and REC.
 
 ## On every page
 
 ```
-C E G                     [battery]     the page (HOME: the notes sounding)
-C MAJOR                  ////////       the note line: the notes (or the key and scale on HOME), and the barber pole:
-[ the picture ]                          it turns right as the stairs climb, left as they fall, and stands still with them
-1 CLIMB            UP 1/4                the four knobs, KNOB 1..4
-2 WALK              STEPS
-3 CENTER               F4
-4 WIDTH           4.9 OCT
-OCT+ UP   OCT- DOWN   SEL HOLD           what a button does here, or what just happened
+C4 E4 G4                  [battery]     the page (HOME: the notes sounding)
+C MAJOR                  ■ 1/128        the note line: the notes (or the key and scale on HOME); the ZOOM, and a
+[ the picture ]                          light that flashes red on every click (cyan and steady at audio rate)
+1 ZOOM              1/128                the four knobs, KNOB 1..4
+2 SMOOTH            STEPS
+3 BANK                  0
+4 GLIDE               OFF
+SELECT: ZOOM   HOME: LOUPE               what a button does here, or what just happened
 ```
 
-The keys **glow** where the notes of the scale are, and the keys you hold (or HOLD keeps) are **lit**. OCT+ glows
-while the stairs climb, OCT− while they fall; each flashes on a step.
+The keys **glow** where the notes of the scale are, and the keys you hold (or HOLD keeps) are **lit**. Under ZOOM the
+**SEQ** button flashes on every click.
 
 ## The panel
 
 | Control | What it does |
 | --- | --- |
-| **Keys** | A **note**, snapped to the scale: every key plays (a key between two notes of the scale plays the nearer one, the lower at a tie). Up to 4 at once (GLO: VOICES). The octave of a key does not matter: a Shepard tone has every octave |
-| **OCT+** | **One step up the stairs**: every voice, to the next note of the scale. **Held**: on up, a step every 1/16 (SLIDE: smoothly, an octave a bar) |
-| **OCT−** | **One step down**; held, on down |
-| **SELECT** (encoder) | **Walks the stairs**: a step a detent, up clockwise, down the other way. It never ends |
-| **ALGORITHM** (encoder) | The **engine**: PEARL, REED, WIND |
+| **Keys** | A **note**, snapped to the scale. Up to 6 at once (GLO: VOICES). Each one plays the pattern at its pitch: under ZOOM, at its tempo |
+| **SELECT** (encoder) | **ZOOM**, on every page: a detent is an octave slower (left) or faster (right), from **AUDIO** to **1/16384**. The change glides, an octave in about 90 ms |
+| **ALGORITHM** (encoder) | A **pattern** to start from (see below). It replaces the steps |
 | **PRESETS** (encoder) | The **sounds**: 8 to start from, then USER 1..8 |
-| **SEL** | **HOLD**: the notes you hold stay when you let go. While HOLD is on, a key adds its note, or takes it away if it is there. SEL again lets go. **Hold SEL**: silence (and HOLD off). While recording: a **rest** |
-| **PLAY/STOP** | Plays the **SEQ**. A MIDI clock's START does the same |
-| **REC** | Records the **SEQ**: REC, then play the notes one by one (SEL for a rest), then REC again |
-| **HOME, EDIT, ENV, LFO, ARP, SEQ, FX, GLO** | Their page. Pressed again on their own page: **HOME** makes the climb **stand still** (or go on), **LFO** turns the LFO on or off, **ARP** starts or stops the arp, **FX** and **GLO** show their second page |
-| **EDIT** held on the EDIT page | A **new voice**: a random engine, window, envelope and LFO |
-| **SEQ** held on the SEQ page | Clears the SEQ |
+| **OCT+ / OCT−** | The keys an **octave** up / down (lit while not at the middle) |
+| **SEL** | **HOLD**: the notes you hold stay when you let go. While HOLD is on, a key adds its note, or takes it away if it is there. SEL again lets go. **Hold SEL**: silence (and HOLD off). While recording: a step at **0** |
+| **PLAY/STOP** | The pattern plays itself as a **melody** (SEQ 2). A MIDI clock's START does the same |
+| **REC** | **Draws the pattern with the keys**: REC, then keys, each one the next step; REC again ends it |
+| **HOME, SEQ, EDIT, ENV, LFO, ARP, FX, GLO** | Their page. Pressed again on their own page: **HOME** the LOUPE, **ARP** and **LFO** on / off, the others their second page |
+| **SEQ** held on the SEQ page | A **new pattern**: a random walk, 6 to 32 steps |
+| **EDIT** held on the EDIT page | **New bands**: new harmonics (or notes), RES and WIDTH |
 | **SAVE** | Saves the sound into the USER slot you are on (or the last one you used), and the key, scale, voices and MIDI settings |
 | **MASTER** | The volume |
 
-## HOME: the shell
+## HOME: time, shape, colour
 
-<p align="center"><img src="screenshots/home.png" width="320" alt="The HOME page"></p>
+<p align="center"><img src="screenshots/home.png" width="320" alt="HOME at audio rate"> <img src="screenshots/clicks.png" width="320" alt="HOME zoomed to 1/128"></p>
 
-On the left, **a nautilus**: a spiral that makes **one turn an octave**, the key at the top. Every partial of every voice
-is a **pearl** on it, at its note's angle, as big as the window lets it be loud. A voice's eight partials lie on one
-ray, a whorl apart. As the voice climbs, its pearls turn round and move outward; the outer ones shrink away and new
-ones grow at the heart.
-
-On the right, **the window**: the dotted bell is what you hear, low to high. The lines are the partials. As the notes
-climb they march to the right and fade, and come back in from the left. Each voice has its colour: pearl, coral, sea,
-lilac.
+Above: **the pattern**, a bar a step. When the voices go slowly enough to see (under ~40 steps a second), a mark
+under the bars shows the step each voice is on. Below: **the sound itself**, as an oscilloscope draws it: a wave at
+audio rate, single spikes (and their rings) under ZOOM.
 
 | Knob | | |
 | --- | --- | --- |
-| 1 | **CLIMB** | How fast, and which way, the stairs go: **STILL**, or **UP** / **DOWN** a step every **8 BARS, 4 BARS, 2 BARS, 1 BAR, 1/2, 1/4, 1/8, 1/16, 1/32**, at the TEMPO. In SLIDE: a semitone in that time |
-| 2 | **WALK** | **STEPS**: the voices jump to the next note of the scale. **GLIDES**: they glide there over most of the step. **SLIDE**: they slide on and on, smoothly, out of the scale and back in (Risset's endless glissando) |
-| 3 | **CENTER** | Where the window sits: E2 (dark, deep) .. F#6 (bright, airy) |
-| 4 | **WIDTH** | How many octaves you hear: 2 (a focused, almost ordinary note) .. 8 (the whole shell, the strongest illusion) |
+| 1 | **ZOOM** | The same as the SELECT knob: **AUDIO**, 1/2, 1/4 .. 1/16384 |
+| 2 | **SMOOTH** | **STEPS**: each step held until the next, square corners, bright and buzzy (and under ZOOM, sharp clicks). Up to **SLOPES**: a straight line from step to step, soft and dark (under ZOOM: hardly a click at all) |
+| 3 | **BANK** | The four bands **together**, up or down, −36 .. +36 semitones |
+| 4 | **GLIDE** | OFF, or a new note slides from the last one (with ZOOM: the tempo slides, an accelerando) |
 
-**HOME pressed again**: the climb **stands still** (the barber pole stops, the CLIMB turns grey). Again: it goes on.
-OCT+, OCT− and SELECT still walk the stairs while it stands still.
+**HOME pressed again**: the **LOUPE**. It jumps to audio rate (the ZOOM grows grey), so you hear the tone your clicks
+are made of; press it again to fall back to your ZOOM. With the glide on ZOOM this is a swoop down and up.
 
-## EDIT: the voice
+## SEQ: the pattern
 
-<p align="center"><img src="screenshots/edit.png" width="320" alt="The EDIT page"></p>
+<p align="center"><img src="screenshots/seq.png" width="320" alt="The SEQ page"> <img src="screenshots/rec.png" width="320" alt="Recording a pattern with the keys"></p>
 
-The picture is one partial's wave, as KNOB 1 turns it. A voice is eight of them, an octave apart.
-
-| Engine | | 1 |
-| --- | --- | --- |
-| **PEARL** | Pure sines: the classic Shepard tone. Turned up, each partial grows an organ's **mixture**: the twelfth and the seventeenth (a quint and a tierce) | **OVERTONES**: PURE .. a full mixture |
-| **REED** | Sines that grow into a soft saw (eight harmonics), like a reed organ | **BITE** |
-| **WIND** | Each partial is a narrow band of noise: a wind that whistles in tune | **BREATH**: a whistle (narrow) .. a hiss (wide) |
-
-High up, the overtones fade by themselves, so nothing turns harsh or aliases.
+The pattern is up to **32 steps**, each a **level from −8 to +8**. All the voices play the same pattern.
 
 | Knob | | |
 | --- | --- | --- |
-| 2 | **STRETCH** | OFF (true octaves), or octaves a little wide, up to 30 cents: the partials beat and shimmer, like a piano's |
-| 3 | **DRIFT** | Every partial of every voice drifts slowly on its own, up to 10 cents: the tone breathes |
-| 4 | **SPREAD** | MONO, or each partial sits left or right by where it is in its octave: next partials on opposite sides, and as a note climbs, its partials **swing across** you |
+| 1 | **STEP** | Which step KNOB 2 sets (cyan in the picture) |
+| 2 | **LEVEL** | That step's level, −8 .. +8 |
+| 3 | **LENGTH** | 2 .. 32 steps. The new steps repeat the first ones (at twice the length the wave is there twice in a cycle: an octave up). Under ZOOM the cycle lasts as long whatever the LENGTH: more steps, faster clicks in the same bar |
+| 4 | **MUTATE** | OFF, or the pattern **drifts**: now and then one step moves a level up or down, from once in 4 s to 60 times a second. The tone changes slowly, or bubbles; under ZOOM the rhythm evolves |
+
+**REC** draws a pattern **with the keys**: press REC (it goes to this page), then keys, one after the other: each key
+is the **next step**, its level by where it is on the keyboard: the lowest key (F3) is −8, the middle one (F#4) 0,
+the highest (G5) +8. **SEL** is a step at 0. The wave changes as you play (after the second key), up to 32 steps. REC
+again: done. **So a melody becomes a waveform.**
+
+**Hold SEQ**: a new pattern, a random walk.
+
+The **title** says where the pattern came from (SINE, RULE 30 .., or DRAWN once you have changed it).
+
+### ALGORITHM: patterns to start from
+
+| | |
+| --- | --- |
+| **SINE** | 16 steps, one cycle of a sine. Under ZOOM: soft clicks that swell and fall |
+| **TRIANGLE**, **SAW** | 16 steps. SAW: one big click a cycle (the jump back down), small ones on the way up |
+| **SQUARE** | 2 steps, high and low: the purest square, two clicks a cycle |
+| **PULSE** | 8 steps, a narrow pulse |
+| **SPIKE** | 16 steps, one high, the rest 0: one tick a cycle (a metronome under ZOOM, a thin buzz at audio rate) |
+| **STAIRS** | 4 steps up: a sawtooth in four stairs |
+| **BINARY** | the 16 bits of a number: 1 high, 0 low (a new number each time) |
+| **RULE 30** | a row of Wolfram's rule‑30 cellular automaton, 32 cells: order and chaos at once |
+| **PRIMES** | 2, 3, 5, 7, 11 .. each taken modulo 17, around 0: 32 steps |
+| **FIBONACCI** | 1, 1, 2, 3, 5, 8 .. modulo 17: 24 steps |
+| **MORSE** | "S E Q" in Morse code: on high, off at 0, 28 steps |
+| **NOISE** | 16 random levels |
+| **DUST** | 32 steps, mostly 0, a few clicks here and there |
+
+### SEQ 2: the melody (SEQ pressed again)
+
+<p align="center"><img src="screenshots/melody.png" width="320" alt="SEQ 2, the melody"></p>
+
+**PLAY** plays the **same pattern** as a **melody** at the TEMPO: each step's level is a note of the scale above the
+key (an octave above the lowest key's), a step at **0 is a rest**. And every note it plays is made of the pattern,
+too: the wave is the tune is the wave.
+
+| Knob | | |
+| --- | --- | --- |
+| 1 | **RATE** | 1/32 .. 1/2 a step |
+| 2 | **RANGE** | How far the top level (+8) reaches: 1 .. 16 steps of the scale (the bottom level as far down) |
+| 3 | **GATE** | How long each note holds; **TIED** at 100 % |
+| 4 | **ROTATE** | Turns the pattern a step along, every step one place on (at audio rate you hear nothing; under ZOOM and in the melody the rhythm turns) |
+
+The keys still play over the melody. With the ARP on, the melody's note goes to the arp.
+
+## EDIT: the bank
+
+<p align="center"><img src="screenshots/bank.png" width="320" alt="The BANK page"> <img src="screenshots/ring.png" width="320" alt="BANK 2 under ZOOM"></p>
+
+Four resonant **band‑passes**, side by side, after the steps. The picture runs from 30 Hz (left) to 16 kHz (right):
+in grey the **harmonics** the pattern makes on the note sounding (C4 when none does), in cyan the **four bands**,
+numbered. Where a band meets a harmonic, that harmonic comes through.
+
+| Knob | EDIT | EDIT 2 (EDIT pressed again) |
+| --- | --- | --- |
+| 1 | **BAND 1** | **RES**: how narrow the bands are, Q 0.7 (wide, gentle) .. Q 400 (a single ringing line) |
+| 2 | **BAND 2** | **MIX**: DRY (only the steps) .. 100 % (only the bands) |
+| 3 | **BAND 3** | **TRACK**: **KEY** or **FIXED** |
+| 4 | **BAND 4** | **WIDTH**: bands 1 and 3 to the left, 2 and 4 to the right; MONO .. wide |
+
+- **TRACK on KEY**: each band sits on a **harmonic of the note**: x1/4, x1/3, x1/2, x1, x2, x3 .. x16, x18, x20, x24,
+  x32. Play another key and the bands move with it. Under ZOOM this is the magic: the clicks ring **at the pitch of
+  the key**, so a chord slowed down rings its chord, and x1 x3 x5 x7 rings like a clarinet's overtones.
+- **TRACK on FIXED**: each band is a **note of its own**, C1 .. C9, whatever you play: formants, or a chord that every
+  click rings, whichever key plays the rhythm.
+
+How loud the bands are follows how fast the steps go. For a **tone**, a band passes a harmonic just as loud as it
+was (a pure SINE pattern has hardly any harmonics: try SAW, BINARY or RULE 30). For **clicks**, a band rings after
+each click about as high as the click, at any pitch and any RES: a higher RES only rings longer.
+
+**Hold EDIT**: new bands (and a new RES and WIDTH).
 
 ## ENV: the envelope
 
-| Knob | | |
+| Knob | ENV | ENV 2 (ENV pressed again) |
 | --- | --- | --- |
-| 1 | **ATTACK** | 5 ms .. 20 s |
-| 2 | **DECAY** | 5 ms .. 20 s, down to SUSTAIN |
-| 3 | **SUSTAIN** | 0 .. 100 % |
-| 4 | **RELEASE** | 5 ms .. 20 s, after you let go |
+| 1 | **ATTACK**, 2 ms .. 20 s | **TO BANK**: the bands start this far off (−48 .. +48 semitones) and fall into place in the DECAY time: a sweep, a "pew" |
+| 2 | **DECAY**, 2 ms .. 20 s, down to SUSTAIN | **TO PITCH**: the note starts this far off and falls into place in the DECAY time: a zap, a kick (under ZOOM: the rhythm starts fast and slows into its tempo) |
+| 3 | **SUSTAIN** | |
+| 4 | **RELEASE**, after you let go | |
 
-The bars on the right of the picture are the voices now.
+The bars on the right of the picture are the voices now. Under ZOOM a long RELEASE lets the clicks go on after you let
+go of the key.
 
 ## LFO
 
 | Knob | | |
 | --- | --- | --- |
-| 1 | **TARGET** | **TIDE** (the window moves up and down, up to two octaves: the sound brightens and darkens like a tide), **WIDTH** (the window opens and closes), **VIBRATO**, **TREMOLO**, or **SPIN** (the partials' places, left and right, turn round you; DEPTH widens them) |
-| 2 | **RATE** | 0.02 .. 10 Hz |
+| 1 | **TARGET** | **PITCH** (vibrato; under ZOOM the tempo sways, and the bands with it), **ZOOM** (the speed alone, ±8 octaves: the bands stay on the key. Slow and deep, it is a **tape stop** and start), **BANK** (the four bands sweep), **SMOOTH** (steps and slopes in turn), **LEVEL** (tremolo) |
+| 2 | **RATE** | 0.02 .. 20 Hz |
 | 3 | **DEPTH** | How much (turning it up switches the LFO on) |
-| 4 | **SHAPE** | SINE, TRIANGLE, **RISE** (a ramp up: on TIDE, a brightening that starts again and again), **FALL**, RANDOM |
+| 4 | **SHAPE** | SINE, TRIANGLE, RISE, FALL, SQUARE, RANDOM |
 
 LFO pressed again on its page: on / off.
 
@@ -130,36 +189,15 @@ LFO pressed again on its page: on / off.
 
 <p align="center"><img src="screenshots/arp.png" width="320" alt="The ARP page"></p>
 
-The arp plays the notes you hold (or HOLD keeps, or the SEQ plays), one at a time. **ARP pressed again**: on / off.
-
-| Pattern | |
-| --- | --- |
-| **UP**, **DOWN**, **UP‑DOWN**, **RANDOM** | As you know them. On Shepard tones, **UP** really never comes down |
-| **SPIRAL** | Up, and every round starts **a step higher** than the last: for ever |
-| **PARADOX** | Each note, then the note a **tritone** away: half an octave, exactly between up and down. Different people hear it go different ways (the tritone paradox) |
+The arp plays the notes you hold (or HOLD keeps, or the melody plays), one at a time; each note restarts the pattern
+from its first step. **ARP pressed again**: on / off.
 
 | Knob | | |
 | --- | --- | --- |
-| 1 | **PATTERN** | as above |
-| 2 | **RATE** | 1/4 .. 1/32, at the TEMPO |
-| 3 | **ACCEL** | **OFF**, or the **Risset rhythm**: **FASTER 1..5** (it speeds up for ever) or **SLOWER 1..5** (it slows down for ever); the number is how fast. Three layers of pulses run an octave of tempo apart: as they all speed up, the fastest fades out and a slow one fades in, so you never arrive. The picture shows the three layers, the loud one big |
+| 1 | **PATTERN** | **UP**, **DOWN**, **UP‑DOWN**, **RANDOM**, and **SELF**: the **pattern** picks: step by step, its level chooses the note (low level, low note), and a step at 0 is a rest. The picture shows SELF's rhythm, big dots the high levels |
+| 2 | **RATE** | 1/4 .. 1/48, at the TEMPO |
+| 3 | **OCTAVES** | 1 .. 4 |
 | 4 | **GATE** | How long each note holds: 5 .. 100 % of a step |
-
-## SEQ
-
-<p align="center"><img src="screenshots/seq.png" width="320" alt="The SEQ page"></p>
-
-**REC**, play notes one by one (SEL: a rest), **REC** again. **PLAY** plays it, round and round. Up to 16 steps.
-While it plays, the keys still play over it.
-
-| Knob | | |
-| --- | --- | --- |
-| 1 | **RATE** | How long each step is: 1/16 .. 1 BAR |
-| 2 | **STEPS** | How many (turn it down to trim the end) |
-| 3 | **SPIRAL** | OFF, or every time round the loop starts **UP** (or **DOWN**) 1..7 steps of the scale: a tune that rises for ever. The boxes show the notes of the round it is on |
-| 4 | **GATE** | How long each step holds; **TIED** at 100 % |
-
-With the ARP on, the SEQ's note goes to the arp.
 
 ## FX
 
@@ -168,7 +206,7 @@ With the ARP on, the SEQ's note goes to the arp.
 | 1 | **ECHO** | **FEEDBACK**: how long the echoes go on |
 | 2 | **TIME**: the echo, 1/32 .. 1/4 D, at the TEMPO | **HALL SIZE** |
 | 3 | **HALL** | **DRY**: the voices themselves (0 %: only the effects) |
-| 4 | **SHIMMER**: every repeat **rises**, and fades up there | **RISE**: AN OCTAVE or A FIFTH |
+| 4 | **CRUSH**: a broken digital twin, mixed in | **GRIT**: how broken: fewer bits, a lower rate |
 
 The three run side by side (in parallel), each hearing the voices on its own.
 
@@ -178,34 +216,37 @@ The three run side by side (in parallel), each hearing the voices on its own.
 | --- | --- | --- |
 | 1 | **KEY** (or press a key on this page) | **MIDI CH** (OMNI, 1..16) |
 | 2 | **SCALE**: 48 scales, from MAJOR and MINOR to the pentatonics, the modes, Japanese, ragas, Slendro, just intonation | **SYNC**: AUTO (a MIDI clock leads) or INTERNAL |
-| 3 | **VOICES**: 1 (MONO: a new note glides from the last) .. 4 | |
-| 4 | **TEMPO** | |
+| 3 | **VOICES**: 1 (MONO: a new note while a key is down takes over without a new attack; with GLIDE it slides there) .. 6 | **LOAD**: how much of its time the audio takes |
+| 4 | **TEMPO** (the arp, the melody, the echo) | **ROOM FOR**: how many voices the time allows now |
 
-The key, the scale and the voices are the music, not the sound: they stay when you load another sound. A key changed
-while notes sound: they glide to the new key.
+The key, the scale and the voices are the music, not the sound: they stay when you load another sound.
+
+**Six voices** is the most that can plausibly fit the FM‑1's audio interrupt (each voice is a pattern oscillator and
+four resonators, every frame: see the README). SEQOSC times its own audio: if a block takes more than 85 % of its
+time (or 3/4, three blocks running), the oldest voice is let go (in ~20 ms), and the voices come back one by one once there is room again.
+GLO 2 shows it: LOAD in red over 75 %, ROOM FOR in red when it is fewer than VOICES.
 
 ## The sounds
 
 | | |
 | --- | --- |
-| **ENDLESS STAIR** | PEARL, the classic: up a step every 1/4. Hold a chord and SEL |
-| **RISSET FALL** | PEARL with a little mixture, a slow SLIDE down, the partials spinning round you |
-| **CATHEDRAL** | PEARL with a full mixture, gliding up every 2 bars, a big hall |
-| **TRADE WIND** | WIND, sliding slowly up, the TIDE coming in and out |
-| **BARBER POLE** | REED, sliding up fast, spread wide and spinning: the barber pole |
-| **FOREVER FASTER** | PEARL, the arp at 1/16, faster for ever |
-| **PARADOX** | REED, the arp in tritones, the stairs going down |
-| **DEEP CHAMBER** | PEARL, dark and narrow, stretched octaves, gliding down, a shimmer a fifth up |
+| **SINE TONE** | The SINE pattern a little rounded, the bands on x1 x2 x3 x5. The place to start: turn SELECT |
+| **DATA CLICKS** | A number's bits, ZOOM 1/128: clicks ringing on x1 x2 x4 x8, echoed. Hold a chord |
+| **RULE 30** | The cellular automaton as a rhythm, ringing on x1 x3 x5 x7, a hall |
+| **GLASS PULSE** | SPIKE at 1/64: one tick and its echo, struck glass |
+| **SUB SAW** | A 16‑step saw at audio rate, a zap at the start of each note, a glide |
+| **MORSE ARP** | "SEQ" in Morse, the arp on SELF: the pattern picks the notes and the rests |
+| **PRIME CLOCK** | The primes at 1/512, ringing a fixed chord (C5 E5 G5 B5): one key is a slow clock |
+| **TAPE STOP** | STAIRS, the LFO on ZOOM: from a tone down to clicks and back, again and again |
 
 ## MIDI
 
-- **In**: notes (snapped to the scale, like the keys), CC 7 the volume, program changes the sound, the sustain pedal,
-  all notes off, the clock and transport.
-- **Out**: the notes as they start, on the MIDI channel (OMNI: channel 1), in the octave of middle C (a Shepard tone
-  has no octave; where the CLIMB has taken it when it starts).
-- USB audio, FM‑1 Mirror and the backup page are Dinghy's.
+- **In**: notes (snapped to the scale; on the channel of GLO 2, or OMNI), the sustain pedal, pitch bend (±2
+  semitones: under ZOOM a bend bends the tempo), CC 7 (volume), all notes off, program change (a sound), the clock
+  and START / STOP (PLAY: the melody). Over USB and the TRS jack.
+- **Out** (USB): the notes the keys, the melody and the arp play.
 
-## Installing, and getting back
+## Updating, the backup, the mirror
 
-NAUTILUS installs like any FM‑1 firmware (the Firmware Hub, or `tools/fm1_install.py`). **Hold OCT−** while switching
-on for the USB rescue, where any firmware can be installed again.
+As every Dinghy firmware: [the Firmware Hub](https://thefirmwarehub.com) installs it; OCT− held while switching on is
+the USB rescue. The backup page and FM‑1 Mirror work as in Dinghy.

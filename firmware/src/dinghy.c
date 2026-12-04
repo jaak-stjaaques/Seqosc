@@ -808,7 +808,7 @@ static void draw_home_pic(void)
         if (k >= set.voices || vc[k].level_now < 300) continue;
         if (steps_per_s10(vc[k].pitch) > 400u) continue;
         int32_t bx = (int32_t)vc[k].idx * BOX_W / (int32_t)len, bw = BOX_W / (int32_t)len;
-        cv_rect(bx, 31 + (int32_t)k % 3, bw > 2 ? bw - 1 : 1, 1, voice_colour[k]);
+        cv_rect(bx, 31 + (int32_t)(k % 2u) * 2, bw > 2 ? bw - 1 : 1, 2, voice_colour[k]);
     }
     /* the scope: 256 frames (5.8 ms), from a rising zero crossing when it is a tone */
     int32_t y0 = 35, h = PIC_H - y0, mid = y0 + h / 2, peak = 2000, start = 0;
@@ -977,7 +977,6 @@ static void draw_edit_pic(void)
         char n[2] = {(char)('1' + b), 0};
         cv_text(clampi(bx - 3, 0, BOX_W - 8), 0, &UI_SMALL, n, C_SIG, C_BG);
     }
-    if (slow) cv_text(0, 0, &UI_SMALL, "CLICKS RING THEM", C_RED, C_BG);
     cv_blit(BOX_X, PIC_Y);
 }
 
@@ -1411,7 +1410,10 @@ static void draw_footer(uint8_t page)
         if (rec_on) ui_footer("KEYS: STEPS  SEL: A 0  REC: DONE", C_RED);
         else ui_footer(seq_page2 ? "PLAY: THE WAVE AS A MELODY" : "REC: PLAY A WAVE   HOLD: NEW", C_OFF);
         break;
-    case P_EDIT: ui_footer(edit_page2 ? "EDIT: THE FOUR BANDS" : "EDIT: RES MIX TRACK  HOLD: NEW", C_OFF); break;
+    case P_EDIT:
+        if (zoom_oct() > 4) ui_footer("THE CLICKS STRIKE THE BANDS", C_RED);
+        else ui_footer(edit_page2 ? "EDIT: THE FOUR BANDS" : "EDIT: RES MIX TRACK  HOLD: NEW", C_OFF);
+        break;
     case P_ENV: ui_footer(env_page2 ? "ENV: ATTACK .. RELEASE" : "ENV: TO BANK, TO PITCH", C_OFF); break;
     case P_LFO: ui_footer("LFO: ON / OFF", C_OFF); break;
     case P_ARP: ui_footer(pat.arp_on ? "ARP: STOP IT" : "ARP: START IT", C_OFF); break;
@@ -1764,7 +1766,8 @@ static void app_main(void)
         }
         uint32_t fs = (uint32_t)(uintptr_t)message ^ message_at * 31u ^ (uint32_t)page << 3 ^ (uint32_t)hold_on << 8 ^
                       (uint32_t)pat.arp_on << 9 ^ (uint32_t)rec_on << 10 ^ (uint32_t)fx_page2 << 11 ^ (uint32_t)glo_page2 << 12 ^
-                      (uint32_t)loupe << 13 ^ (uint32_t)seq_page2 << 14 ^ (uint32_t)edit_page2 << 15 ^ (uint32_t)env_page2 << 16;
+                      (uint32_t)loupe << 13 ^ (uint32_t)seq_page2 << 14 ^ (uint32_t)edit_page2 << 15 ^ (uint32_t)env_page2 << 16 ^
+                      (uint32_t)(zoom_oct() > 4) << 17;
         if (fs != drawn_footer) {
             if (message) ui_footer(message, C_KEY); else draw_footer(page);
             drawn_footer = fs;

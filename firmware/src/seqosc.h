@@ -131,8 +131,8 @@ static volatile uint32_t arp_n, arp_restart, arp_on_now;
 static volatile uint32_t arp_tick_frames = 5512;
 static volatile uint32_t voices_now = VOICES_MAX, retune_seq;
 /* the time guard (the ISR's own): how many voices the audio interrupt's time allows now, and how much of it the last
- * blocks took (the screen: GLO 2). If a block ever takes more than 3/4 of its time, the oldest voice is let go, fast;
- * the voices come back one by one once there is room again. */
+ * blocks took (the screen: GLO 2). If a block takes more than 85 % of its time (or 3/4 three blocks running), the
+ * oldest voice is let go, fast; the voices come back one by one once there is room again. */
 static volatile uint32_t voice_cap = VOICES_MAX, load_pct;
 static uint32_t voices_allowed(void) { uint32_t n = voices_now < voice_cap ? voices_now : voice_cap; return n ? n : 1u; }
 static volatile int32_t zoom_aim;               /* Q8 semitones down (ZOOM x 3072) */
@@ -455,15 +455,16 @@ static void voices_block(int32_t *out, uint32_t frames)
 
 static void load_guard(uint32_t us, uint32_t frames)
 {
-    static uint32_t cool, shown;
+    static uint32_t cool, shown, over;
     uint32_t budget = frames * 22676u / 1000u, pct = us * 100u / (budget ? budget : 1u);
     shown = pct > shown ? pct : shown - (shown - pct) / 16u;
     load_pct = shown;
     uint32_t sounding = 0;
     for (uint32_t i = 0; i < VOICES_MAX; i++) if (vc[i].stage != ST_OFF && !vc[i].fast) sounding++;
-    if (pct > 75u) {                            /* over: one voice fewer than sound now */
+    over = pct > 75u ? over + 1u : 0u;
+    if (pct > 85u || over >= 3u) {              /* over (once near the end, or 3 blocks running): a voice fewer */
         voice_cap = sounding > 2u ? sounding - 1u : 2u;
-        cool = 0;
+        cool = over = 0;
     } else if (pct < 55u && voice_cap < VOICES_MAX) {
         cool += frames;
         if (cool > 2u * 44100u) { voice_cap++; cool = 0; }

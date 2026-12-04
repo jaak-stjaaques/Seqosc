@@ -1,12 +1,12 @@
 {
-  "what": "An instrument that climbs for ever. Every note is a Shepard tone, eight partials an octave apart heard through a window, so it rises and rises and never leaves. The CLIMB walks every voice up (or down) the scale without end, in steps, glides or a Risset slide; OCT+ and OCT- walk it by hand. The arp can speed up for ever (a Risset rhythm), the sequence rises a step every time round. Pearl, reed and wind engines; echo, hall and shimmer. HOME is a nautilus shell, one turn an octave.",
+  "what": "The sequencer is the oscillator. A pattern of up to 32 steps runs at audio rate, one time round one cycle of the wave: change a step and the tone changes. ZOOM slows it down octave by octave until every step is a click, a key a tempo and a chord a polyrhythm; four resonant bands tuned to the key ring when the clicks strike them. Draw the wave with the keys, let it mutate, play it as a melody. Patterns from sines to binary numbers, rule 30 and primes.",
   "kinds": [
     "synth",
-    "ambient"
+    "experimental"
   ],
   "play": "https://joakimeriksson.github.io/fm1-emu/",
-  "cheat": "https://github.com/jaak-stjaaques/Nautilus/blob/main/docs/OPERATOR-MANUAL.md",
-  "image": "docs/screenshots/home.png",
-  "color": "#F8A470",
+  "cheat": "https://github.com/jaak-stjaaques/Seqosc/blob/main/docs/OPERATOR-MANUAL.md",
+  "image": "docs/screenshots/clicks.png",
+  "color": "#00D6FF",
   "sounds": "presets"
 }

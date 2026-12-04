@@ -2,22 +2,20 @@
 
 ## 0.0.1
 
-The first NAUTILUS: an instrument that climbs for ever.
+The first SEQOSC: the sequencer is the oscillator.
 
-- Every note is a Shepard tone: eight partials an octave apart, heard through a window (CENTER, WIDTH). Up to four
-  voices, every key snapped to the scale (48 scales).
-- The CLIMB walks every voice up or down the scale for ever, from a step every 8 bars to every 1/32: in STEPS, in
-  GLIDES, or as a Risset SLIDE (a semitone at a time, smoothly). HOME again: it stands still.
-- OCT+ / OCT-: a step up / down; held, on and on. The SELECT knob walks the stairs too, a step a detent.
-- HOME is the shell: a nautilus, one turn an octave, every partial a pearl on it; and the partials across the window,
-  marching out at the top and coming back in at the bottom. A barber pole on every page turns as the stairs climb.
-- Three engines, no resonators, no strings: PEARL (sines that grow an organ's mixture), REED (sines that grow a soft
-  saw), WIND (bands of noise, a wind that whistles in tune); STRETCH (octaves a little wide), DRIFT, SPREAD (each
-  partial left or right by where it is in its octave: they swing across as they climb).
-- The arp: UP, DOWN, UP-DOWN, RANDOM, SPIRAL (a step higher every round), PARADOX (each note, then a tritone away).
-  ACCEL makes it a Risset rhythm: faster (or slower) for ever.
-- SEQ: up to 16 steps, step-recorded; SPIRAL lifts it a step (or more) every time round.
-- LFO on TIDE (the window), WIDTH, VIBRATO, TREMOLO or SPIN; SINE, TRIANGLE, RISE, FALL, RANDOM.
-- SEL holds the notes; hold SEL: silence. On the GLO page a key sets the KEY.
-- ECHO, HALL and SHIMMER, in parallel; DRY. 8 sounds and 8 USER slots. Dinghy inside: MIDI clock sync, MIDI in and
-  out, USB audio, FM-1 Mirror, backup.
+- A pattern of up to 32 steps (levels −8 .. +8) is the waveform: one time round is one cycle. SMOOTH from STEPS
+  (held, with polyBLEP corners) to SLOPES (straight lines). Up to 6 voices, every key snapped to the scale (48 scales).
+- ZOOM (the SELECT knob, on every page; HOME's KNOB 1) slows every voice by octaves, AUDIO .. 1/16384, gliding:
+  the steps become clicks, a key a tempo, a chord a polyrhythm. HOME again: the LOUPE (audio rate and back).
+- The BANK: four resonant band-passes (TPT state-variable filters), on harmonics of the note (KEY, x1/4 .. x32) or
+  on notes of their own (FIXED); RES (Q 0.7 .. 400), MIX, WIDTH; BANK moves all four. A tone passes through them at
+  its own level; under ZOOM each click makes them ring about as high as the click.
+- SEQ: STEP, LEVEL, LENGTH, MUTATE (the wave drifts). REC: keys draw the pattern (a melody becomes a waveform). Hold
+  SEQ: a new pattern. ALGORITHM: 14 patterns (SINE .. RULE 30, PRIMES, FIBONACCI, MORSE, DUST).
+- PLAY: the pattern plays itself as a melody (SEQ 2: RATE, RANGE, GATE, ROTATE); its 0s are rests.
+- ENV with TO BANK and TO PITCH (falling into place over the DECAY). LFO on PITCH, ZOOM (±8 octaves: a tape stop),
+  BANK, SMOOTH, LEVEL. ARP: UP, DOWN, UP-DOWN, RANDOM, SELF (the pattern picks the notes and the rests).
+- ECHO, HALL and CRUSH (GRIT), in parallel; DRY. 8 sounds and 8 USER slots.
+- A time guard: if the audio takes more than 85 % of its time (or 3/4, three blocks running), the oldest voice is let go; GLO 2 shows the LOAD.
+- Dinghy inside: MIDI clock sync, MIDI in and out, USB audio, FM-1 Mirror, backup; it builds for the SMK-37 too.
