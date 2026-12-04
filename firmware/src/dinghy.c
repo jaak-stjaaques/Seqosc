@@ -605,7 +605,7 @@ static void live_panic(void)
 #define ROW_H 19u
 #define BOOT_LOGO_MS 1800u
 #define BOX_X 8u
-#define BOX_W 224u
+#define BOX_W 224                               /* (signed: it meets negative distances) */
 
 static const uint16_t voice_colour[8] = {C_SIG, C_LIGHT, C_RED, RGB(150, 120, 255), RGB(255, 196, 40), RGB(80, 230, 140),
                                          RGB(255, 120, 200), RGB(170, 200, 210)};
@@ -832,7 +832,7 @@ static void draw_home_rows(void)
     ui_row(1, "SMOOTH", pat.smooth == 0 ? "STEPS" : pat.smooth >= 100 ? "SLOPES" : v, C_LIGHT);
     fmt_semis(v, pat.bank);
     ui_row(2, "BANK", v, C_LIGHT);
-    fmt_ms(v, pat.glide * pat.glide * 2u / 10u + pat.glide);
+    fmt_ms(v, (1u + pat.glide * pat.glide / 18u) * 1088u / 1000u);   /* (most of the way there: 3 time constants) */
     ui_row(3, "GLIDE", pat.glide ? v : "OFF", C_LIGHT);
 }
 
@@ -925,13 +925,15 @@ static void spectrum_update(void)
     }
     for (uint32_t k = 1; k <= 64u; k++) {
         int32_t sn = sinq((k % (2u * len)) * half);   /* sin(pi k / len) */
-        int32_t sinc = (int32_t)((int64_t)(sn < 0 ? -sn : sn) * (int32_t)len * 10000 / (31416 * (int32_t)k));
+        int32_t sinc = ((sn < 0 ? -sn : sn) * (int32_t)len / (int32_t)k) * 318 / 1000;   /* (x 1/pi; 32-bit only) */
         sinc = clampi(sinc, 0, 32767);
         int32_t w = sinc - mul15(sinc - mul15(sinc, sinc), pat.smooth * 327);
         spec_mag[k - 1u] = mul15(raw[k % len], w);
         if (spec_mag[k - 1u] > mx) mx = spec_mag[k - 1u];
     }
-    for (uint32_t k = 0; k < 64u; k++) spec_mag[k] = (int32_t)((int64_t)spec_mag[k] * 32767 / mx);
+    uint32_t sh = 0;
+    while ((mx >> sh) > 65535) sh++;
+    for (uint32_t k = 0; k < 64u; k++) spec_mag[k] = (spec_mag[k] >> sh) * 32767 / ((mx >> sh) ? (mx >> sh) : 1);
 }
 
 static int32_t pitch_x(int32_t p)               /* a pitch (Q8) -> x across the picture: MIDI 23 (30 Hz) .. 131 */
@@ -963,14 +965,12 @@ static void draw_edit_pic(void)
     for (uint32_t b = 0; b < BANDS; b++) {
         int32_t bp = band_pitch(b, note), bx = pitch_x(bp), prev = base;
         for (int32_t x = 0; x < BOX_W; x++) {
-            int32_t d = (x - bx) * (108 * 256) / BOX_W, ad = d < 0 ? -d : d, y = base;
-            if (ad < 48 * 256) {
-                uint32_t r = exp2_q16((uint32_t)ad), t = r - 0xFFFFFFFFu / r;   /* r - 1/r, Q16 */
-                uint32_t t8 = (uint32_t)(((uint64_t)t * q10 / 10u) >> 8);       /* x Q, Q8 */
-                if (t8 > 4096u) t8 = 4096u;
-                uint32_t s = isqrt(65536u + t8 * t8);                           /* Q8 */
-                y = base - (int32_t)((uint32_t)hgt * 256u / (s ? s : 1u));
-            }
+            int32_t d = (x - bx) * (108 * 256) / BOX_W, ad = d < 0 ? -d : d;
+            uint32_t r = exp2_q16((uint32_t)(ad < 14 * OCT_Q8 ? ad : 14 * OCT_Q8)), t = r - 0xFFFFFFFFu / r;   /* r - 1/r, Q16 */
+            uint32_t t8 = (uint32_t)(((uint64_t)t * (q10 * 6554u)) >> 24);  /* x Q (q10 / 10), Q8 */
+            if (t8 > 4096u) t8 = 4096u;
+            uint32_t s = isqrt(65536u + t8 * t8);                           /* Q8 */
+            int32_t y = base - (int32_t)((uint32_t)hgt * 256u / (s ? s : 1u));
             if (x) cv_line(x - 1, prev, x, y, C_SIG);
             prev = y;
         }
