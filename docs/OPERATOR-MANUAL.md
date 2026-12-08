@@ -137,7 +137,7 @@ The keys still play over the melody. With the ARP on, the melody's note goes to 
 
 ## EDIT: the bank
 
-<p align="center"><img src="screenshots/bank.png" width="320" alt="The BANK page"> <img src="screenshots/ring.png" width="320" alt="BANK 2 under ZOOM"></p>
+<p align="center"><img src="screenshots/bank.png" width="320" alt="The BANK page"> <img src="screenshots/bank2.png" width="320" alt="BANK 2: RES, MIX, TRACK and WIDTH"> <img src="screenshots/ring.png" width="320" alt="BANK 2 under ZOOM"></p>
 
 Four resonant **band‑passes**, side by side, after the steps. The picture runs from 30 Hz (left) to 16 kHz (right):
 in grey the **harmonics** the pattern makes on the note sounding (C4 when none does), in cyan the **four bands**,
@@ -164,6 +164,8 @@ each click about as high as the click, at any pitch and any RES: a higher RES on
 
 ## ENV: the envelope
 
+<p align="center"><img src="screenshots/env.png" width="320" alt="The ENVELOPE page"> <img src="screenshots/env2.png" width="320" alt="ENVELOPE 2: TO BANK and TO PITCH"></p>
+
 | Knob | ENV | ENV 2 (ENV pressed again) |
 | --- | --- | --- |
 | 1 | **ATTACK**, 2 ms .. 20 s | **TO BANK**: the bands start this far off (−48 .. +48 semitones) and fall into place in the DECAY time: a sweep, a "pew" |
@@ -175,6 +177,8 @@ The bars on the right of the picture are the voices now. Under ZOOM a long RELEA
 go of the key.
 
 ## LFO
+
+<p align="center"><img src="screenshots/lfo.png" width="320" alt="The LFO page"></p>
 
 | Knob | | |
 | --- | --- | --- |
@@ -201,6 +205,8 @@ from its first step. **ARP pressed again**: on / off.
 
 ## FX
 
+<p align="center"><img src="screenshots/fx.png" width="320" alt="The FX page: the oscillator into DRY, ECHO, HALL and CRUSH"> <img src="screenshots/fx2.png" width="320" alt="FX 2: FEEDBACK, HALL SIZE, DRY and GRIT"></p>
+
 | Knob | FX | FX 2 (FX pressed again) |
 | --- | --- | --- |
 | 1 | **ECHO** | **FEEDBACK**: how long the echoes go on |
@@ -211,6 +217,8 @@ from its first step. **ARP pressed again**: on / off.
 The three run side by side (in parallel), each hearing the voices on its own.
 
 ## GLO
+
+<p align="center"><img src="screenshots/glo.png" width="320" alt="The GLO page: the key and scale on a keyboard"> <img src="screenshots/glo2.png" width="320" alt="GLO 2: MIDI CH, SYNC, LOAD and ROOM FOR"></p>
 
 | Knob | GLO | GLO 2 (GLO pressed again) |
 | --- | --- | --- |
